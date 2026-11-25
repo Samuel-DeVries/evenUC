@@ -1,0 +1,15 @@
+services:
+    db:
+        image: postgres:16
+        container_name: evenuc-db
+        environment:
+            POSTGRES_PASSWORD: 2430986!2432111
+            POSTGRES_DB: evenuc
+        ports:
+            - "5432:5432"
+        volumes:
+            - evenuc-data:/var/lib/postgresql/data
+            - ./:/projet
+            - ./initdb:/docker-entrypoint-initdb.d:ro
+volumes:
+    evenuc-data:
