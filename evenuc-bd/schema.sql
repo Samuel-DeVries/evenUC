@@ -19,11 +19,11 @@ CREATE TABLE evenement (
     id SERIAL PRIMARY KEY,
     titre VARCHAR(100) NOT NULL,
     description TEXT,
-    lieu VARCHAR(100)
-    date_debut TIMESTAMP NOT NULL DEFAULT CURRENT_DATE,
+    lieu VARCHAR(100),
+    date_debut TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     date_fin TIMESTAMP NOT NULL,
     capacite SMALLINT NOT NULL,
-    statut VARCHAR(10) NOT NULL DEFAULT 'PUBLIE'
+    statut VARCHAR(10) NOT NULL DEFAULT 'PUBLIE',
     organisateur_id INTEGER NOT NULL REFERENCES utilisateur(id) ON DELETE CASCADE,
     categorie_id INTEGER REFERENCES categorie(id),
     CHECK (date_fin > date_debut),
@@ -34,8 +34,8 @@ CREATE TABLE evenement (
 CREATE TABLE inscription (
     id SERIAL PRIMARY KEY,
     etudiant_id INTEGER NOT NULL REFERENCES utilisateur(id) ON DELETE CASCADE,
-    evenement_id INTEGER NOT NULL REFERENCES evenement(id),
-    statut VARCHAR(10) NOT NULL,
+    evenement_id INTEGER NOT NULL REFERENCES evenement(id) ON DELETE CASCADE,
+    statut VARCHAR(15) NOT NULL,
     date_demande TIMESTAMP NOT NULL DEFAULT CURRENT_DATE,
     CHECK (statut IN ('EN_ATTENTE','CONFIRMEE','REFUSEE','ANNULEE','PRESENT','ABSENT')),
     UNIQUE (etudiant_id, evenement_id)
