@@ -1,0 +1,17 @@
+package ca.collegeuniversel.evenuc.model;
+
+import jakarta.persistence.AttributeConverter;
+
+import java.util.Locale;
+
+public class RoleConverter implements AttributeConverter<Role, String> {
+    @Override
+    public String convertToDatabaseColumn(Role role) {
+        return role == null ? null : role.name().toLowerCase(Locale.ROOT);
+    }
+
+    @Override
+    public Role convertToEntityAttribute(String valeur) {
+        return valeur == null ? null : Role.valueOf(valeur.toUpperCase(Locale.ROOT));
+    }
+}
