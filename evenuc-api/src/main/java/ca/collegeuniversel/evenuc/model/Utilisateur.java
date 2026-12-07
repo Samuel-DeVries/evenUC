@@ -26,4 +26,54 @@ private String courriel;
 
     @Column(name = "date_creation", nullable = false)
     private LocalDate dateCreation = LocalDate.now();
+
+    public Utilisateur() {
+    }
+
+    public Utilisateur(String nom, String courriel, String motDePasse, Role role) {
+        this.nom = nom;
+        this.courriel = courriel;
+        this.motDePasse = motDePasse;
+        this.role = role;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public String getNom() {
+        return nom;
+    }
+
+    public String getCourriel() {
+        return courriel;
+    }
+
+    public String getMotDePasse() {
+        return motDePasse;
+    }
+
+    public Role getRole() {
+        return role;
+    }
+
+    public LocalDate getDateCreation() {
+        return dateCreation;
+    }
+
+    public void setNom(String nom) {
+        this.nom = nom;
+    }
+
+    public void setCourriel(String courriel) {
+        this.courriel = courriel;
+    }
+
+    public void setMotDePasse(String motDePasse) {
+        this.motDePasse = motDePasse;
+    }
+
+    public void setRole(Role role) {
+        this.role = role;
+    }
 }
