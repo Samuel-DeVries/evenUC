@@ -2,4 +2,12 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Couleurs des statuts d'inscription (et des badges de places) -->
+    <color name="statut_en_attente">#F59E0B</color>
+    <color name="statut_confirmee">#2E9E5B</color>
+    <color name="statut_refusee">#D64545</color>
+    <color name="statut_annulee">#6B7280</color>
+    <color name="statut_present">#2563EB</color>
+    <color name="statut_absent">#8B5CF6</color>
 </resources>
