@@ -8,7 +8,7 @@ import java.util.Locale;
 public class RoleConverter implements AttributeConverter<Role, String> {
     @Override
     public String convertToDatabaseColumn(Role role) {
-        return role == null ? null : role.name().toLowerCase(Locale.ROOT);
+        return role == null ? null : role.name().toUpperCase(Locale.ROOT);
     }
 
     @Override

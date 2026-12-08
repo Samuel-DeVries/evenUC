@@ -9,7 +9,7 @@ import java.util.Locale;
 public class StatutInscriptionConverter implements AttributeConverter<StatutInscription, String> {
     @Override
     public String convertToDatabaseColumn(StatutInscription statutInscription) {
-        return statutInscription == null ? null : statutInscription.name().toLowerCase(Locale.ROOT);
+        return statutInscription == null ? null : statutInscription.name().toUpperCase(Locale.ROOT);
     }
     @Override
     public StatutInscription convertToEntityAttribute(String valeur) {

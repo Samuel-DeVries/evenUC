@@ -9,7 +9,7 @@ import java.util.Locale;
 public class StatutEvenementConverter implements AttributeConverter<StatutEvenement, String> {
     @Override
     public String convertToDatabaseColumn(StatutEvenement statutEvenement) {
-        return statutEvenement == null ? null : statutEvenement.name().toLowerCase(Locale.ROOT);
+        return statutEvenement == null ? null : statutEvenement.name().toUpperCase(Locale.ROOT);
     }
 
     @Override

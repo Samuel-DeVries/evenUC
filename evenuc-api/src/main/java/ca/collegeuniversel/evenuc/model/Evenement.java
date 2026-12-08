@@ -18,7 +18,7 @@ public class Evenement {
     @Column(nullable = false, length = 100)
     private String titre;
 
-    @Column()
+    @Column(columnDefinition = "TEXT")
     private String description;
 
     @Column(length = 100)
@@ -34,10 +34,10 @@ public class Evenement {
     private Short capacite;
 
     @Convert(converter = StatutEvenementConverter.class)
-    @Column(nullable = false)
-    private StatutEvenement statut;
+    @Column(nullable = false, length = 10)
+    private StatutEvenement statut = StatutEvenement.PUBLIE;
 
-    @ManyToOne(fetch = FetchType.EAGER.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "organisateur_id", nullable = false)
     private Utilisateur organisateur;
 
