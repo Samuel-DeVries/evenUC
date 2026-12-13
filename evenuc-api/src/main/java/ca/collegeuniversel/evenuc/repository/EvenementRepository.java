@@ -21,6 +21,9 @@ public interface EvenementRepository extends JpaRepository<Evenement, Integer> {
     List<Evenement> findByTitreContainingIgnoreCaseAndStatut(String titre, StatutEvenement statut);
 
     @EntityGraph(attributePaths = {"organisateur", "categorie"})
+    List<Evenement> findByCategorieAndTitreContainingIgnoreCaseAndStatut(Categorie categorie, String titre, StatutEvenement statut);
+
+    @EntityGraph(attributePaths = {"organisateur", "categorie"})
     List<Evenement> findByOrganisateur(Utilisateur organisateur);
 
     @Override
