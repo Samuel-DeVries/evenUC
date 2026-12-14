@@ -2,8 +2,10 @@ package ca.collegeuniversel.evenuc.dto;
 
 import ca.collegeuniversel.evenuc.model.Inscription;
 
-public record InscriptionReponse(Integer id, String etudientnom, String evenementNom, String statut) {
+import java.time.LocalDateTime;
+
+public record InscriptionReponse(Integer id, Integer evenementId, String evenementNom, LocalDateTime dateDebut, String etudiantNom, String statut, LocalDateTime dateDemande) {
     public static InscriptionReponse depuis(Inscription inscription) {
-        return new InscriptionReponse(inscription.getId(), inscription.getEtudiant().getNom(), inscription.getEvenement().getTitre(), inscription.getStatut().name());
+        return new InscriptionReponse(inscription.getId(), inscription.getEvenement().getId(), inscription.getEvenement().getTitre(), inscription.getEvenement().getDateDebut(), inscription.getEtudiant().getNom(), inscription.getStatut().name(), inscription.getDateDemande());
     }
 }
