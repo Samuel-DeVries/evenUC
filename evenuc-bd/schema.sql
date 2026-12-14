@@ -35,7 +35,7 @@ CREATE TABLE inscription (
     id SERIAL PRIMARY KEY,
     etudiant_id INTEGER NOT NULL REFERENCES utilisateur(id) ON DELETE CASCADE,
     evenement_id INTEGER NOT NULL REFERENCES evenement(id) ON DELETE CASCADE,
-    statut VARCHAR(15) NOT NULL,
+    statut VARCHAR(15) NOT NULL DEFAULT 'EN_ATTENTE',
     date_demande TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CHECK (statut IN ('EN_ATTENTE','CONFIRMEE','REFUSEE','ANNULEE','PRESENT','ABSENT')),
     UNIQUE (etudiant_id, evenement_id)

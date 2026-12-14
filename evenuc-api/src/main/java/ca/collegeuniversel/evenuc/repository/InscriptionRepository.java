@@ -18,8 +18,9 @@ public interface InscriptionRepository extends JpaRepository<Inscription, Intege
     List<Inscription> findByEvenement(Evenement evenement);
 
     boolean existsByEtudiantAndEvenement(Utilisateur etudiant, Evenement evenement);
+    boolean existsByEvenement(Evenement evenement);
 
-    Long countByEvenementAndStatutIn(Evenement evenement, List<StatutInscription> statuts);
+    Integer countByEvenementAndStatutIn(Evenement evenement, List<StatutInscription> statuts);
 
     @EntityGraph(attributePaths = {"etudiant", "evenement"})
     List<Inscription> findByEvenementAndStatutIn(Evenement evenement, List<StatutInscription> statuts);

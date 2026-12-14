@@ -21,7 +21,7 @@ public class Inscription {
 
     @Convert(converter = StatutInscriptionConverter.class)
     @Column(nullable = false, length = 15)
-    private StatutInscription statut;
+    private StatutInscription statut = StatutInscription.EN_ATTENTE;
 
     @Column(nullable = false, name = "date_demande")
     private LocalDateTime dateDemande = LocalDateTime.now();
@@ -29,10 +29,9 @@ public class Inscription {
     public Inscription() {
     }
 
-    public Inscription(Utilisateur etudiant, Evenement evenement, StatutInscription statut) {
+    public Inscription(Utilisateur etudiant, Evenement evenement) {
         this.etudiant = etudiant;
         this.evenement = evenement;
-        this.statut = statut;
     }
 
     public Integer getId() {

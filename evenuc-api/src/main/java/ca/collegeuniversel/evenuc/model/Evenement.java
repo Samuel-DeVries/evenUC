@@ -48,14 +48,13 @@ public class Evenement {
     public Evenement() {
     }
 
-    public Evenement(String titre, String description, String lieu, LocalDateTime dateDebut, LocalDateTime dateFin, Short capacite, StatutEvenement statut, Utilisateur organisateur, Categorie categorie) {
+    public Evenement(String titre, String description, String lieu, LocalDateTime dateDebut, LocalDateTime dateFin, Short capacite, Utilisateur organisateur, Categorie categorie) {
         this.titre = titre;
         this.description = description;
         this.lieu = lieu;
         this.dateDebut = dateDebut;
         this.dateFin = dateFin;
         this.capacite = capacite;
-        this.statut = statut;
         this.organisateur = organisateur;
         this.categorie = categorie;
     }
