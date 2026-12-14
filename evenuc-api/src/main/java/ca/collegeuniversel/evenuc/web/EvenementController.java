@@ -2,6 +2,7 @@ package ca.collegeuniversel.evenuc.web;
 
 import ca.collegeuniversel.evenuc.dto.CategorieReponse;
 import ca.collegeuniversel.evenuc.dto.EvenementReponse;
+import ca.collegeuniversel.evenuc.dto.EvenementRequete;
 import ca.collegeuniversel.evenuc.model.Categorie;
 import ca.collegeuniversel.evenuc.model.StatutEvenement;
 import ca.collegeuniversel.evenuc.repository.CategorieRepository;
@@ -10,6 +11,7 @@ import ca.collegeuniversel.evenuc.service.EvenementService;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -33,7 +35,29 @@ public class EvenementController {
         return evenementService.details(id);
     }
 
-    /*@PostMapping
+    @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public EvenementReponse creer(@Valid @RequestBody)*/
+    public EvenementReponse creer(@Valid @RequestBody EvenementRequete requete, Authentication authentication) {
+        String courriel = authentication.getName();
+        return evenementService.creer(requete, courriel);
+    }
+
+    @PutMapping("/{id}")
+    public EvenementReponse modifier(@PathVariable Integer id, @Valid @RequestBody EvenementRequete requete, Authentication authentication) {
+        String courriel = authentication.getName();
+        return evenementService.modifier(id, requete, courriel);
+    }
+
+    @PatchMapping("/{id}/annuler")
+    public EvenementReponse annuler(@PathVariable Integer id, Authentication authentication) {
+        String courriel = authentication.getName();
+        return evenementService.annuler(id, courriel);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void supprimer(@PathVariable Integer id, Authentication authentication) {
+        String courriel = authentication.getName();
+        evenementService.supprimer(id, courriel);
+    }
 }
