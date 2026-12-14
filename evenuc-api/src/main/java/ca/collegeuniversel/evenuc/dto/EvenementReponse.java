@@ -5,8 +5,8 @@ import ca.collegeuniversel.evenuc.model.StatutEvenement;
 
 import java.time.LocalDateTime;
 
-public record EvenementReponse(Integer id, String titre, String description, String lieu, LocalDateTime dateDebut, LocalDateTime dateFin, Short capacite, StatutEvenement statut, String organisateurNom, String categorieNom) {
-    public static EvenementReponse depuis(Evenement evenement) {
-        return new EvenementReponse(evenement.getId(), evenement.getTitre(), evenement.getDescription(), evenement.getLieu(), evenement.getDateDebut(), evenement.getDateFin(), evenement.getCapacite(), evenement.getStatut(), evenement.getOrganisateur().getNom(), evenement.getCategorie().getNom());
+public record EvenementReponse(Integer id, String titre, String description, String lieu, LocalDateTime dateDebut, LocalDateTime dateFin, Short capacite, Integer placesRestantes, StatutEvenement statut, String organisateurNom, String categorieNom) {
+    public static EvenementReponse depuis(Evenement evenement, Integer placesRestantes) {
+        return new EvenementReponse(evenement.getId(), evenement.getTitre(), evenement.getDescription(), evenement.getLieu(), evenement.getDateDebut(), evenement.getDateFin(), evenement.getCapacite(), placesRestantes, evenement.getStatut(), evenement.getOrganisateur().getNom(), evenement.getCategorie() != null ? evenement.getCategorie().getNom() : null);
     }
 }

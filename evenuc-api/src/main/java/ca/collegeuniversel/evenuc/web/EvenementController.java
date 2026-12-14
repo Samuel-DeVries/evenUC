@@ -6,45 +6,31 @@ import ca.collegeuniversel.evenuc.model.Categorie;
 import ca.collegeuniversel.evenuc.model.StatutEvenement;
 import ca.collegeuniversel.evenuc.repository.CategorieRepository;
 import ca.collegeuniversel.evenuc.repository.EvenementRepository;
+import ca.collegeuniversel.evenuc.service.EvenementService;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/evenements")
 public class EvenementController {
-    private final EvenementRepository evenementRepository;
-    private final CategorieRepository categorieRepository;
+    private final EvenementService evenementService;
 
-    public EvenementController(EvenementRepository evenementRepository, CategorieRepository categorieRepository) {
-        this.evenementRepository = evenementRepository;
-        this.categorieRepository = categorieRepository;
+    public EvenementController(EvenementService evenementService) {
+        this.evenementService = evenementService;
     }
-
     @GetMapping
-    public List<EvenementReponse> lister(@RequestParam(required = false, name = "categorie") Integer categorieId, @RequestParam(required = false) String recherche) {
-        if (categorieId == null && recherche == null) {
-            return evenementRepository.findByStatut(StatutEvenement.PUBLIE).stream().map(EvenementReponse::depuis).toList();
-        } else if (categorieId != null) {
-            Categorie categorie = categorieRepository.findById(categorieId).orElseThrow();
-            if (recherche == null) {
-                return evenementRepository.findByCategorieAndStatut(categorie, StatutEvenement.PUBLIE).stream().map(EvenementReponse::depuis).toList();
-            }else {
-                return evenementRepository.findByCategorieAndTitreContainingIgnoreCaseAndStatut(categorie, recherche.trim(), StatutEvenement.PUBLIE).stream().map(EvenementReponse::depuis).toList();
-            }
-        } else {
-            return evenementRepository.findByTitreContainingIgnoreCaseAndStatut(recherche.trim(), StatutEvenement.PUBLIE).stream().map(EvenementReponse::depuis).toList();
-        }
+    public List<EvenementReponse> lister(@RequestParam(required = false) Integer categorie, @RequestParam(required = false) String recherche) {
+        return evenementService.lister(categorie, recherche);
     }
 
     @GetMapping("/{id}")
     public EvenementReponse details(@PathVariable Integer id) {
-        return  evenementRepository.findById(id)
-                .map(EvenementReponse::depuis)
-                .orElseThrow();
+        return evenementService.details(id);
     }
 
     /*@PostMapping

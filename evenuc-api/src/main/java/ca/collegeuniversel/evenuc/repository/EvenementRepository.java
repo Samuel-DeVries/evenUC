@@ -7,21 +7,22 @@ import ca.collegeuniversel.evenuc.model.Utilisateur;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
 public interface EvenementRepository extends JpaRepository<Evenement, Integer> {
     @EntityGraph(attributePaths = {"organisateur", "categorie"})
-    List<Evenement> findByCategorieAndStatut(Categorie categorie, StatutEvenement statut);
+    List<Evenement> findByCategorieAndStatutAndDateDebutAfter(Categorie categorie, StatutEvenement statut, LocalDateTime dateTime);
 
     @EntityGraph(attributePaths = {"organisateur", "categorie"})
-    List<Evenement> findByStatut(StatutEvenement statut);
+    List<Evenement> findByStatutAndDateDebutAfter(StatutEvenement statut, LocalDateTime dateTime);
 
     @EntityGraph(attributePaths = {"organisateur", "categorie"})
-    List<Evenement> findByTitreContainingIgnoreCaseAndStatut(String titre, StatutEvenement statut);
+    List<Evenement> findByTitreContainingIgnoreCaseAndStatutAndDateDebutAfter(String titre, StatutEvenement statut, LocalDateTime dateTime);
 
     @EntityGraph(attributePaths = {"organisateur", "categorie"})
-    List<Evenement> findByCategorieAndTitreContainingIgnoreCaseAndStatut(Categorie categorie, String titre, StatutEvenement statut);
+    List<Evenement> findByCategorieAndTitreContainingIgnoreCaseAndStatutAndDateDebutAfter(Categorie categorie, String titre, StatutEvenement statut, LocalDateTime dateTime);
 
     @EntityGraph(attributePaths = {"organisateur", "categorie"})
     List<Evenement> findByOrganisateur(Utilisateur organisateur);
