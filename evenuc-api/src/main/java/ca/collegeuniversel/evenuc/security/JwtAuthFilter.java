@@ -1,8 +1,6 @@
 package ca.collegeuniversel.evenuc.security;
 
 import io.jsonwebtoken.Claims;
-import io.jsonwebtoken.ClaimsMutator;
-import io.jsonwebtoken.Jwt;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -30,7 +28,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         if (entete != null && entete.startsWith("Bearer ")) {
             try {
                 Claims claims = jwtService.lire(entete.substring(7));
-                String role = = claims.get("role", String.class);
+                String role = claims.get("role", String.class);
                 var autorite = new SimpleGrantedAuthority("ROLE_" + role);
                 var authentification = new UsernamePasswordAuthenticationToken(claims.getSubject(), null, List.of(autorite));
                 SecurityContextHolder.getContext().setAuthentication(authentification);
