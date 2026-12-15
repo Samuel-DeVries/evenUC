@@ -6,7 +6,6 @@ import ca.collegeuniversel.evenuc.dto.TokenReponse;
 import ca.collegeuniversel.evenuc.dto.UtilisateurReponse;
 import ca.collegeuniversel.evenuc.service.AuthService;
 import jakarta.validation.Valid;
-import org.antlr.v4.runtime.Token;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -21,7 +20,7 @@ public class AuthController {
 
     @PostMapping("/inscription")
     @ResponseStatus(HttpStatus.CREATED)
-    public UtilisateurReponse inscire(@Valid @RequestBody CreationRequete requete) {
+    public UtilisateurReponse inscrire(@Valid @RequestBody CreationRequete requete) {
         return authService.inscrire(requete);
     }
 

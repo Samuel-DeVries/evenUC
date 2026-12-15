@@ -14,8 +14,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.net.http.HttpHeaders;
-
 @Service
 public class AuthService {
     private final UtilisateurRepository utilisateurRepository;
