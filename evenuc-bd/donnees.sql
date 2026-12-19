@@ -1,6 +1,6 @@
 INSERT INTO utilisateur (nom, courriel, mot_de_passe, role)
 VALUES
-('Anne-Marie Labelle', 'alabelle@collegeuniversel.ca', '$2b$10$4j6LdYAK6ZtSwUI28VeXX./N4gpEF8VqCsreS1XvNZtR3nv7dxbwi', 'ORGANISATEUR'),
+('Anne-Marie Labelle', 'alabelle@collegeuniversel.ca', '$2b$10$q.Aqpr.b.3JDPeqRCEqHmeoMPLH4ojIzP3oOcAkwFo2kujkFks/5O', 'ORGANISATEUR'),
 ('Guillaume Vermette', 'gvermette@collegeuniversel.ca', '$2b$10$m8e35BYkgx9gx2NG8Dnt/OMaZnuFX8qmK041uXVcgQD7xO.cbeGyS', 'ORGANISATEUR'),
 ('Samuel DeVries', '2430986@collegeuniversel.ca', '$2b$10$GzFkYUjRfP8kz72K7r5doelSUIWGwH63mYjt.oDPkoSBjnqX.UvLC', 'ETUDIANT'),
 ('Jayden Agbovi-Alcine', '2432111@collegeuniversel.ca', '$2b$10$e4AkWXOfBAwXF8kTjGDjFe3cPwkgucHOL17MEu64Dz1XfnJqPFt.2', 'ETUDIANT'),
