@@ -13,7 +13,7 @@ public record CreationRequete(
 
         @NotBlank(message = "Le mot de passe est obligatoire")
         @Size(min = 8, max = 72, message = "Le mot de passe doit être au minimum 8 caractères et au maximum 72 caractères")
-        String MotDePasse,
+        String motDePasse,
 
         @NotBlank(message = "Le nom est obligatoire")
         String nom,

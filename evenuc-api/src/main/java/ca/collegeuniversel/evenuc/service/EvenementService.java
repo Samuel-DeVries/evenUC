@@ -71,6 +71,7 @@ public class EvenementService {
         Evenement evenement = new Evenement(titre, description, lieu, dateDebut, dateFin, capacite, organisateur, categorie);
         return versReponse(evenementRepository.save(evenement));
     }
+    @Transactional
     public EvenementReponse modifier(Integer evenementId, EvenementRequete requete, String courrielOrganisateur) {
         Evenement evenement = trouverEvenement(evenementId);
         verifierProprietaire(evenement, courrielOrganisateur);

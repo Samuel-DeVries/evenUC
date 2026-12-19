@@ -11,6 +11,7 @@ import ca.collegeuniversel.evenuc.service.EvenementService;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
@@ -36,6 +37,7 @@ public class EvenementController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ORGANISATEUR')")
     @ResponseStatus(HttpStatus.CREATED)
     public EvenementReponse creer(@Valid @RequestBody EvenementRequete requete, Authentication authentication) {
         String courriel = authentication.getName();
@@ -43,18 +45,21 @@ public class EvenementController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ORGANISATEUR')")
     public EvenementReponse modifier(@PathVariable Integer id, @Valid @RequestBody EvenementRequete requete, Authentication authentication) {
         String courriel = authentication.getName();
         return evenementService.modifier(id, requete, courriel);
     }
 
     @PatchMapping("/{id}/annuler")
+    @PreAuthorize("hasRole('ORGANISATEUR')")
     public EvenementReponse annuler(@PathVariable Integer id, Authentication authentication) {
         String courriel = authentication.getName();
         return evenementService.annuler(id, courriel);
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ORGANISATEUR')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void supprimer(@PathVariable Integer id, Authentication authentication) {
         String courriel = authentication.getName();

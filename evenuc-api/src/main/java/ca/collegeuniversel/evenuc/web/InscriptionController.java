@@ -6,6 +6,7 @@ import ca.collegeuniversel.evenuc.model.StatutInscription;
 import ca.collegeuniversel.evenuc.service.InscriptionService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
@@ -21,18 +22,21 @@ public class InscriptionController {
     }
 
     @GetMapping("/evenements/{id}/inscriptions")
+    @PreAuthorize("hasRole('ORGANISATEUR')")
     public List<InscriptionReponse> lister(@PathVariable Integer id, Authentication authentication) {
         String courriel = authentication.getName();
         return inscriptionService.lister(id, courriel);
     }
 
     @GetMapping("/moi/inscriptions")
+    @PreAuthorize("hasRole('ETUDIANT')")
     public List<InscriptionReponse> listerMesInscriptions(Authentication authentication) {
         String courriel = authentication.getName();
         return inscriptionService.listerMesInscriptions(courriel);
     }
 
     @PostMapping("/evenements/{id}/inscriptions")
+    @PreAuthorize("hasRole('ETUDIANT')")
     @ResponseStatus(HttpStatus.CREATED)
     public InscriptionReponse creer(@PathVariable Integer id, Authentication authentication) {
         String courriel = authentication.getName();

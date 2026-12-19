@@ -2,9 +2,10 @@ package ca.collegeuniversel.evenuc.web;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -23,12 +24,23 @@ public class GestionErreurs {
         LocalDateTime horodatage = LocalDateTime.now();
         return reponse(httpStatus, message, horodatage, champs);
     }
-    @ExceptionHandler
+    @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<Map<String, Object>> statut(ResponseStatusException e) {
         HttpStatus httpStatus = HttpStatus.valueOf(e.getStatusCode().value());
-        String message = String.valueOf(e.getReason().toString());
         LocalDateTime horodatage = LocalDateTime.now();
-        return reponse(httpStatus, message, horodatage, null);
+        return reponse(httpStatus, e.getReason(), horodatage, null);
+    }
+
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<Map<String, Object>> identifiantsInvalides(AuthenticationException e) {
+        LocalDateTime horodatage = LocalDateTime.now();
+        return reponse(HttpStatus.UNAUTHORIZED, "Courriel ou mot de passe incorrect", horodatage, null);
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<Map<String, Object>> accesRefuse(AccessDeniedException e) {
+        LocalDateTime horodatage = LocalDateTime.now();
+        return reponse(HttpStatus.FORBIDDEN, "Accès refusé", horodatage, null);
     }
     private ResponseEntity<Map<String, Object>> reponse(HttpStatus status, String message, LocalDateTime horodatage, Map<String, String> champs) {
         Map<String, Object> corps = new LinkedHashMap<>();

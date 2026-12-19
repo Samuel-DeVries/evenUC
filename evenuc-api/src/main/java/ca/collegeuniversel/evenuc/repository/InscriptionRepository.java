@@ -30,6 +30,6 @@ public interface InscriptionRepository extends JpaRepository<Inscription, Intege
     List<Inscription> findAll();
 
     @Override
-    @EntityGraph(attributePaths = {"etudiant", "evenement"})
+    @EntityGraph(attributePaths = {"etudiant", "evenement", "evenement.organisateur"})
     Optional<Inscription> findById(Integer id);
 }

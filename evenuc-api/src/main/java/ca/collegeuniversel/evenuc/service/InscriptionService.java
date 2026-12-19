@@ -7,6 +7,7 @@ import ca.collegeuniversel.evenuc.repository.InscriptionRepository;
 import ca.collegeuniversel.evenuc.repository.UtilisateurRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
@@ -47,6 +48,7 @@ public class InscriptionService {
         Inscription inscription = new Inscription(etudiant, evenement);
         return InscriptionReponse.depuis(inscriptionRepository.save(inscription));
     }
+    @Transactional
     public InscriptionReponse modifierStatut(Integer id, StatutInscription nouveauStatut, String courriel) {
         Inscription inscription = inscriptionRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Inscription inexistante"));
         Evenement evenement = inscription.getEvenement();

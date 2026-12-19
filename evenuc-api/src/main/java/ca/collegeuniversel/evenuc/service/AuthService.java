@@ -32,7 +32,7 @@ public class AuthService {
         if (utilisateurRepository.existsByCourriel(requete.courriel())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Ce courriel est déjà utilisé");
         }
-        Utilisateur nouveau = new Utilisateur(requete.nom(), requete.courriel(), passwordEncoder.encode(requete.MotDePasse()), requete.role());
+        Utilisateur nouveau = new Utilisateur(requete.nom(), requete.courriel(), passwordEncoder.encode(requete.motDePasse()), requete.role());
         return UtilisateurReponse.depuis(utilisateurRepository.save(nouveau));
     }
 
