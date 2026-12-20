@@ -2,6 +2,7 @@ package ca.collegeuniversel.evenuc.api;
 
 import android.content.Context;
 import android.content.Intent;
+import android.util.Log;
 
 import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.LifecycleOwner;
@@ -74,6 +75,8 @@ public abstract class ApiCallback<T> implements Callback<T> {
         if (ecranDetruit() || appel.isCanceled()) {
             return;
         }
+        // Trace dans Logcat (filtre tag:EvenUC) : montre la vraie cause de la panne
+        Log.e("EvenUC", "Échec de l'appel " + appel.request().url(), erreur);
         if (erreur instanceof IOException) {
             onErreur(contexte.getString(R.string.erreur_reseau));
         } else {
