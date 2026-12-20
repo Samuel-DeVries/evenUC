@@ -3,9 +3,9 @@ package ca.collegeuniversel.evenuc.model;
 import ca.collegeuniversel.evenuc.util.Formats;
 
 /**
- * Une inscription d'un étudiant à un événement.
- * - GET /api/moi/inscriptions : « evenement » est rempli.
- * - GET /api/evenements/{id}/inscriptions : « etudiant » est rempli.
+ * Une inscription d'un étudiant à un événement, telle que renvoyée par l'API (InscriptionReponse).
+ * Les champs sont « à plat » : l'API envoie le nom de l'événement et le nom de l'étudiant,
+ * pas des objets complets. Les noms des attributs doivent être identiques aux clés JSON.
  */
 public class Inscription {
 
@@ -17,13 +17,31 @@ public class Inscription {
     public static final String ABSENT = "ABSENT";
 
     private int id;
+    private int evenementId;        // sert à ouvrir le détail de l'événement
+    private String evenementNom;    // titre de l'événement
+    private String dateDebut;       // ISO-8601, début de l'événement
+    private String etudiantNom;     // nom de l'étudiant inscrit
     private String statut;
     private String dateDemande;
-    private Evenement evenement;
-    private Utilisateur etudiant;
 
     public int getId() {
         return id;
+    }
+
+    public int getEvenementId() {
+        return evenementId;
+    }
+
+    public String getEvenementNom() {
+        return evenementNom;
+    }
+
+    public String getDateDebut() {
+        return dateDebut;
+    }
+
+    public String getEtudiantNom() {
+        return etudiantNom;
     }
 
     public String getStatut() {
@@ -34,17 +52,9 @@ public class Inscription {
         return dateDemande;
     }
 
-    public Evenement getEvenement() {
-        return evenement;
-    }
-
-    public Utilisateur getEtudiant() {
-        return etudiant;
-    }
-
     /** L'étudiant peut annuler une demande en attente ou confirmée tant que l'événement n'a pas commencé. */
     public boolean peutEtreAnnulee() {
         boolean statutOk = EN_ATTENTE.equals(statut) || CONFIRMEE.equals(statut);
-        return statutOk && evenement != null && !Formats.estCommence(evenement.getDateDebut());
+        return statutOk && dateDebut != null && !Formats.estCommence(dateDebut);
     }
 }

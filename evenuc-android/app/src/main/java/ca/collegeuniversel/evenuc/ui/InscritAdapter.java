@@ -16,7 +16,6 @@ import java.util.List;
 
 import ca.collegeuniversel.evenuc.R;
 import ca.collegeuniversel.evenuc.model.Inscription;
-import ca.collegeuniversel.evenuc.model.Utilisateur;
 import ca.collegeuniversel.evenuc.util.StatutUi;
 
 /**
@@ -85,9 +84,10 @@ public class InscritAdapter extends RecyclerView.Adapter<InscritAdapter.Vue> {
         Inscription inscription = inscriptions.get(position);
         Context contexte = vue.itemView.getContext();
 
-        Utilisateur etudiant = inscription.getEtudiant();
-        vue.nom.setText(etudiant != null ? etudiant.getNom() : contexte.getString(R.string.valeur_absente));
-        vue.courriel.setText(etudiant != null ? etudiant.getCourriel() : "");
+        // L'API envoie seulement le nom de l'étudiant (pas son courriel) : on cache la ligne du courriel.
+        String nomEtudiant = inscription.getEtudiantNom();
+        vue.nom.setText(nomEtudiant != null ? nomEtudiant : contexte.getString(R.string.valeur_absente));
+        vue.courriel.setVisibility(View.GONE);
 
         vue.statut.setText(StatutUi.libelle(contexte, inscription.getStatut()));
         vue.statut.getBackground().mutate().setTint(StatutUi.couleur(contexte, inscription.getStatut()));

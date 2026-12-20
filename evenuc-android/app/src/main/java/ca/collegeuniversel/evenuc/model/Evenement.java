@@ -16,8 +16,9 @@ public class Evenement {
     private int capacite;
     private int placesRestantes;    // calculé par le serveur (R7)
     private String statut;
-    private String categorie;       // nom de la catégorie
-    private String organisateur;    // nom de l'organisateur
+    // Mêmes noms que les clés JSON de l'API (EvenementReponse) : sinon Gson laisse null.
+    private String categorieNom;     // nom de la catégorie
+    private String organisateurNom;  // nom de l'organisateur
 
     public int getId() {
         return id;
@@ -56,11 +57,11 @@ public class Evenement {
     }
 
     public String getCategorie() {
-        return categorie;
+        return categorieNom;
     }
 
     public String getOrganisateur() {
-        return organisateur;
+        return organisateurNom;
     }
 
     public boolean estPublie() {

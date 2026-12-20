@@ -50,11 +50,10 @@ public class MesInscriptionsFragment extends Fragment {
         adaptateur = new InscriptionAdapter(new InscriptionAdapter.Ecouteur() {
             @Override
             public void onOuvrir(Inscription inscription) {
-                if (inscription.getEvenement() != null) {
-                    Intent intention = new Intent(requireContext(), DetailEvenementActivity.class);
-                    intention.putExtra(DetailEvenementActivity.EXTRA_ID, inscription.getEvenement().getId());
-                    startActivity(intention);
-                }
+                // On n'envoie que l'id : l'écran de détail redemande l'événement au serveur.
+                Intent intention = new Intent(requireContext(), DetailEvenementActivity.class);
+                intention.putExtra(DetailEvenementActivity.EXTRA_ID, inscription.getEvenementId());
+                startActivity(intention);
             }
 
             @Override

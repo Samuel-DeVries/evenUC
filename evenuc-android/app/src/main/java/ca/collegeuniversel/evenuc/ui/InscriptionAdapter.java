@@ -14,7 +14,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import ca.collegeuniversel.evenuc.R;
-import ca.collegeuniversel.evenuc.model.Evenement;
 import ca.collegeuniversel.evenuc.model.Inscription;
 import ca.collegeuniversel.evenuc.util.Formats;
 import ca.collegeuniversel.evenuc.util.StatutUi;
@@ -53,14 +52,12 @@ public class InscriptionAdapter extends RecyclerView.Adapter<InscriptionAdapter.
     @Override
     public void onBindViewHolder(@NonNull Vue vue, int position) {
         Inscription inscription = inscriptions.get(position);
-        Evenement evenement = inscription.getEvenement();
         Context contexte = vue.itemView.getContext();
 
-        if (evenement != null) {
-            vue.titre.setText(evenement.getTitre());
-            vue.date.setText(Formats.dateHeure(evenement.getDateDebut()));
-            vue.lieu.setText(evenement.getLieu());
-        }
+        // L'API envoie le titre et la date à plat ; elle n'envoie pas le lieu, donc on le cache.
+        vue.titre.setText(inscription.getEvenementNom());
+        vue.date.setText(Formats.dateHeure(inscription.getDateDebut()));
+        vue.lieu.setVisibility(View.GONE);
 
         vue.statut.setText(StatutUi.libelle(contexte, inscription.getStatut()));
         vue.statut.getBackground().mutate().setTint(StatutUi.couleur(contexte, inscription.getStatut()));
